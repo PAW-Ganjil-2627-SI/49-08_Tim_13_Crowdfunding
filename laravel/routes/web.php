@@ -11,6 +11,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\BankAccountController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PartnerController;
 
 // ==========================================
 // HOMEPAGE
@@ -140,3 +141,9 @@ Route::delete('/payments/{id}', [PaymentController::class, 'destroy'])
 
 Route::post('/payments/confirm', [PaymentController::class, 'confirm'])
     ->name('payments.confirm');
+
+    // MITRA PENYALUR
+Route::get('/mitra', [PartnerController::class, 'publik'])
+    ->name('partners.public');
+
+Route::resource('partners', PartnerController::class);
