@@ -147,3 +147,7 @@ Route::get('/mitra', [PartnerController::class, 'publik'])
     ->name('partners.public');
 
 Route::resource('partners', PartnerController::class);
+
+Route::get('/api/donor', function () {
+    return \App\Models\Partner::all();
+}); 
