@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -105,28 +104,39 @@ Route::post('/campaigns/{id}/donate', [DonationController::class, 'store'])
 Route::get('/donasi/pembayaran', [DonationController::class, 'paymentPending'])
     ->name('donations.payment-pending');
 
-    Route::get('/login', function () {
-	return view('auth.login');
+// ==========================================
+// AUTHENTICATION
+// ==========================================
+
+Route::get('/login', function () {
+    return view('auth.login');
 })->name('login');
 
-
-
 Route::post('/logout', function () {
-	Auth::logout();
-	return redirect()->route('home');
+    Auth::logout();
+    return redirect()->route('home');
 })->name('logout');
 
-// 1. Halaman Form Login (GET)
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-// 2. Proses Submit Form Login (POST) ->
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-// 3. Proses Logout (POST)
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/login', [AuthController::class, 'showLoginForm'])
+    ->name('login');
 
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.post');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->name('logout');
+
+// ==========================================
 // BANK ACCOUNT
-Route::resource('bank', BankAccountController::class)->except(['show']);
+// ==========================================
 
+Route::resource('bank', BankAccountController::class)
+    ->except(['show']);
+
+// ==========================================
 // PAYMENT
+// ==========================================
+
 Route::get('/payments', [PaymentController::class, 'index'])
     ->name('payments.index');
 
@@ -142,12 +152,23 @@ Route::delete('/payments/{id}', [PaymentController::class, 'destroy'])
 Route::post('/payments/confirm', [PaymentController::class, 'confirm'])
     ->name('payments.confirm');
 
-    // MITRA PENYALUR
+// ==========================================
+// MITRA PENYALUR
+// ==========================================
+
 Route::get('/mitra', [PartnerController::class, 'publik'])
     ->name('partners.public');
 
 Route::resource('partners', PartnerController::class);
 
+// ==========================================
+// ENDPOINT API - DEPLOYMENT MODUL 5
+// ==========================================
+
 Route::get('/api/donor', function () {
-    return \App\Models\Partner::all();
-}); 
+    return \App\Models\Partner::select(
+        'id',
+        'nama_lembaga',
+        'deskripsi'
+    )->get();
+});
