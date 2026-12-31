@@ -16,7 +16,7 @@ return new class extends Migration
         }
 
         Schema::create('campaigns', function (Blueprint $table) {
-            $table->integer('id')->autoIncrement()->primary();
+            $table->increments('id');
 
             $table->string('title', 255);
             $table->string('category', 100);

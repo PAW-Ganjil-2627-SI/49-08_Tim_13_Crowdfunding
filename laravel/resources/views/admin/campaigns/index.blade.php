@@ -23,7 +23,7 @@
 
 			<div style="display: flex; gap: 10px; align-items: center;">
 				<a href="{{ route('admin.campaigns.create') }}" class="btn btn-primary">+ Tambah Campaign</a>
-
+				<a href="{{ route('admin.donations.index') }}" class="btn btn-outline"> Kelola Donasi</a>
 				<form action="{{ route('logout') }}" method="POST" style="display: inline;">
 					@csrf
 					<button type="submit" class="btn btn-danger" style="padding: 10px 16px; border: none; cursor: pointer; border-radius: 6px;">Logout</button>

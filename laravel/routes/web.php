@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\BankAccountController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\AdminDonationController;
 
 // ==========================================
 // HOMEPAGE
@@ -103,6 +104,27 @@ Route::post('/campaigns/{id}/donate', [DonationController::class, 'store'])
 
 Route::get('/donasi/pembayaran', [DonationController::class, 'paymentPending'])
     ->name('donations.payment-pending');
+
+
+// ==========================================
+// DONATIONS - ADMIN
+// ==========================================
+
+Route::prefix('admin/donations')
+    ->name('admin.donations.')
+    ->controller(AdminDonationController::class)
+    ->group(function () {
+
+        Route::get('/', 'index')->name('index');
+
+        Route::post('/{id}/verify', 'verify')
+            ->whereNumber('id')
+            ->name('verify');
+
+        Route::post('/{id}/reject', 'reject')
+            ->whereNumber('id')
+            ->name('reject');
+    });
 
 // ==========================================
 // AUTHENTICATION
